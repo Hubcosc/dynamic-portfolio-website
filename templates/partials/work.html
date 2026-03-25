@@ -1,0 +1,195 @@
+<section id="work" class="work-section py-12">
+    <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Attractive "My Work" Heading -->
+        <div class="text-center mb-6">
+            <h2 class="section-title text-3xl md:text-4xl font-bold text-gray-900 inline-block relative">
+                <span class="relative z-10">My Work</span>
+                <span class="absolute bottom-1 left-0 w-full h-2 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full transform -rotate-1 -z-0"></span>
+            </h2>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+            {% for project in projects %}
+            <div class="project-card bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden" 
+                 x-data="{ 
+                    showGallery: false,
+                    currentIndex: 0,
+                    screenshots: [
+                        {% for screenshot in project.screenshots.all %}
+                        { 
+                            url: '{{ screenshot.image.url }}', 
+                            caption: '{{ screenshot.caption|default:project.name }}' 
+                        }{% if not forloop.last %},{% endif %}
+                        {% endfor %}
+                    ]
+                 }">
+                
+                <!-- Clickable Gallery Preview - Smaller Height -->
+                <div class="gallery-container relative h-36 sm:h-40 overflow-hidden bg-gray-100 cursor-pointer group"
+                     @click="showGallery = true; currentIndex = 0">
+                    
+                    {% if project.screenshots.all %}
+                        <!-- Main Visible Image -->
+                        <div class="relative w-full h-full">
+                            <img src="{{ project.screenshots.all.0.image.url }}" 
+                                 alt="{{ project.name }}"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                 loading="lazy">
+                            
+                            <!-- Gradient Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            
+                            <!-- Image Count Badge - Smaller -->
+                            {% if project.screenshots.all|length > 1 %}
+                            <div class="absolute bottom-1 right-1 bg-black/70 text-white text-[10px] px-1.5 py-0.5 rounded-full backdrop-blur-sm flex items-center gap-0.5">
+                                <i class="fa-regular fa-images text-[8px]"></i>
+                                <span>{{ project.screenshots.all|length }}</span>
+                            </div>
+                            {% endif %}
+                            
+                            <!-- Click to View Indicator - Smaller -->
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <span class="bg-white/90 text-gray-900 px-2 py-1 rounded-full text-[10px] font-medium shadow-lg transform -translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                                    <i class="fa-regular fa-eye mr-0.5 text-[8px]"></i> View
+                                </span>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center bg-gray-200">
+                            <span class="text-gray-400 text-xs">No image</span>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Project Info - Compact -->
+                <div class="p-3">
+                    <h3 class="project-title text-sm font-semibold text-gray-900 mb-1 truncate">{{ project.name }}</h3>
+                    
+                    <!-- Project Description (very truncated) -->
+                    <div class="project-description mb-2">
+                        <p class="text-gray-600 text-xs leading-relaxed line-clamp-2">{{ project.description|truncatechars:80 }}</p>
+                    </div>
+                    
+                    <!-- Technologies - Compact -->
+                    {% if project.technologies %}
+                    <div class="tech-tags flex flex-wrap gap-1 mb-2">
+                        {% for tech in project.technologies.split|slice:":3" %}
+                        <span class="tech-tag px-1.5 py-0.5 bg-gray-100 text-gray-600 text-[10px] rounded">{{ tech }}</span>
+                        {% endfor %}
+                        {% if project.technologies.split|length > 3 %}
+                        <span class="text-[10px] text-gray-400">+{{ project.technologies.split|length|add:"-3" }}</span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Project Links - Compact -->
+                    <div class="project-links flex gap-2 pt-1.5 border-t border-gray-100">
+                        {% if project.github_link %}
+                        <a href="{{ project.github_link }}" target="_blank" rel="noopener noreferrer" 
+                           class="text-gray-500 hover:text-gray-900 transition-colors text-xs flex items-center gap-1">
+                            <i class="fa-brands fa-github text-xs"></i> Code
+                        </a>
+                        {% endif %}
+                        {% if project.live_demo_link %}
+                        <a href="{{ project.live_demo_link }}" target="_blank" rel="noopener noreferrer" 
+                           class="text-gray-500 hover:text-gray-900 transition-colors text-xs flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Live
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Gallery Modal (Inside each card) - Keep the same modal as before -->
+                <div class="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
+                     x-show="showGallery"
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0"
+                     x-transition:enter-end="opacity-100"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100"
+                     x-transition:leave-end="opacity-0"
+                     @keydown.escape.window="showGallery = false"
+                     style="display: none;">
+                    
+                    <!-- Blurred Background -->
+                    <div class="absolute inset-0 bg-black/90 backdrop-blur-xl"
+                         @click="showGallery = false">
+                    </div>
+                    
+                    <div class="relative w-full max-w-6xl mx-auto" @click.away="showGallery = false">
+                        <!-- Close Button -->
+                        <button @click="showGallery = false" 
+                                class="absolute -top-12 right-0 text-white hover:text-white/80 transition-colors text-3xl z-20">
+                            <i class="fa-regular fa-circle-xmark"></i>
+                        </button>
+                        
+                        <!-- Main Gallery Image -->
+                        <div class="relative bg-black/20 rounded-2xl overflow-hidden">
+                            
+                            <!-- Main Image - Larger View -->
+                            <div class="relative" style="min-height: 70vh; max-height: 80vh;">
+                                <template x-for="(screenshot, index) in screenshots" :key="index">
+                                    <div x-show="currentIndex === index"
+                                         x-transition:enter="transition ease-out duration-300"
+                                         x-transition:enter-start="opacity-0 scale-95"
+                                         x-transition:enter-end="opacity-100 scale-100"
+                                         class="absolute inset-0 flex items-center justify-center p-4">
+                                        <img :src="screenshot.url" 
+                                             :alt="screenshot.caption"
+                                             class="max-w-full max-h-[70vh] w-auto h-auto object-contain rounded-lg shadow-2xl">
+                                    </div>
+                                </template>
+                                
+                                <!-- Image Caption -->
+                                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white rounded-b-2xl"
+                                     x-show="screenshots[currentIndex]?.caption">
+                                    <p class="text-base" x-text="screenshots[currentIndex]?.caption"></p>
+                                </div>
+                            </div>
+                            
+                            <!-- Navigation Arrows -->
+                            <template x-if="screenshots.length > 1">
+                                <div>
+                                    <button @click="currentIndex = currentIndex > 0 ? currentIndex - 1 : screenshots.length - 1"
+                                            class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full text-white flex items-center justify-center transition-all text-xl border border-white/30 hover:border-white/50">
+                                        <i class="fa-solid fa-chevron-left"></i>
+                                    </button>
+                                    
+                                    <button @click="currentIndex = (currentIndex + 1) % screenshots.length"
+                                            class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full text-white flex items-center justify-center transition-all text-xl border border-white/30 hover:border-white/50">
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </template>
+                            
+                            <!-- Image Counter -->
+                            <div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md text-white text-sm px-4 py-2 rounded-full border border-white/20">
+                                <span x-text="(currentIndex + 1) + ' / ' + screenshots.length"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Thumbnail Strip -->
+                        <template x-if="screenshots.length > 1">
+                            <div class="flex justify-center gap-3 mt-6 overflow-x-auto py-3 px-4 bg-black/20 backdrop-blur-sm rounded-xl">
+                                <template x-for="(screenshot, index) in screenshots" :key="index">
+                                    <button @click="currentIndex = index"
+                                            class="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-3 transition-all transform hover:scale-105"
+                                            :class="currentIndex === index ? 'border-white scale-110 shadow-xl' : 'border-transparent opacity-60 hover:opacity-100'">
+                                        <img :src="screenshot.url" 
+                                             :alt="'Thumbnail ' + (index + 1)"
+                                             class="w-full h-full object-cover">
+                                    </button>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full empty-state text-center py-12 bg-gray-50 rounded-xl">
+                <p class="text-gray-500">No projects added yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

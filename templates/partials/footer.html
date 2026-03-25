@@ -1,0 +1,37 @@
+{% load static %}
+<footer class="footer-section bg-gray-50 border-t border-gray-200">
+    <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+            
+            <!-- Copyright -->
+            <p class="text-gray-500">© {% now "Y" %} Abduselam</p>
+            
+            <!-- Social Icons -->
+            <div class="flex items-center gap-3">
+                {% if profile.github_url %}
+                <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" 
+                   class="text-gray-400 hover:text-gray-900 transition-colors text-sm">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                {% endif %}
+                
+                {% if profile.linkedin_url %}
+                <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer"
+                   class="text-gray-400 hover:text-gray-900 transition-colors text-sm">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+                {% endif %}
+                
+                {% if profile.email %}
+                <a href="mailto:{{ profile.email }}" 
+                   class="text-gray-400 hover:text-gray-900 transition-colors text-sm">
+                    <i class="fa-regular fa-envelope"></i>
+                </a>
+                {% endif %}
+            </div>
+            
+            <!-- Credit -->
+            <p class="text-gray-400 text-xs">Django Portfolio</p>
+        </div>
+    </div>
+</footer>

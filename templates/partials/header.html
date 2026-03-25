@@ -1,0 +1,194 @@
+{% load static %}
+<header class="bg-white/70 backdrop-blur-lg shadow-sm sticky top-0 z-50 border-2 border-yellow-400/50 rounded-2xl sm:rounded-3xl mt-2 sm:mt-3 mx-auto max-w-6xl xl:max-w-6xl">
+    <nav class="max-w-full mx-auto px-4 sm:px-5 lg:px-6 py-2 sm:py-2.5">
+        <div class="flex items-center justify-between">
+            <!-- Logo/Profile -->
+            <a href="/" class="flex items-center gap-2 sm:gap-3 group">
+                <div class="relative">
+                    {% if profile and profile.profile_picture %}
+                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl overflow-hidden ring-2 ring-white shadow-md">
+                            <img src="{{ profile.profile_picture.url }}" 
+                                 alt="{{ profile.name }}" 
+                                 class="w-full h-full object-cover"
+                                 loading="lazy">
+                        </div>
+                    {% else %}
+                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl overflow-hidden ring-2 ring-white shadow-md bg-gray-100 flex items-center justify-center">
+                            <span class="text-base sm:text-lg font-medium text-gray-600">
+                                {% if profile %}{{ profile.name|first }}{% else %}Y{% endif %}
+                            </span>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="flex flex-col leading-tight min-w-0">
+                    <span class="text-sm sm:text-base font-medium text-gray-900 truncate max-w-[120px] sm:max-w-[180px]">
+                        {% if profile %}{{ profile.name }}{% else %}Your Name{% endif %}
+                    </span>
+                    {% if profile and profile.title %}
+                        <span class="text-xs sm:text-sm text-gray-500 truncate max-w-[120px] sm:max-w-[180px]">
+                            {{ profile.title }}
+                        </span>
+                    {% endif %}
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-2">
+                <div class="flex items-center bg-white/90 backdrop-blur-sm p-1 rounded-xl border border-yellow-400/30">
+                    <a href="#about" 
+                       @click.prevent="document.querySelector('#about').scrollIntoView({ behavior: 'smooth' })"
+                       class="px-3.5 py-2 text-sm font-medium rounded-lg text-gray-600 hover:text-gray-900 transition-all relative">
+                        <span class="relative z-10">About me</span>
+                        <span class="absolute bottom-0.5 left-3.5 right-3.5 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full transform -rotate-1 -z-0"></span>
+                    </a>
+                    <a href="#work" 
+                       @click.prevent="document.querySelector('#work').scrollIntoView({ behavior: 'smooth' })"
+                       class="px-3.5 py-2 text-sm font-medium rounded-lg text-gray-600 hover:text-gray-900 transition-all relative">
+                        <span class="relative z-10">My Work</span>
+                        <span class="absolute bottom-0.5 left-3.5 right-3.5 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full transform -rotate-1 -z-0"></span>
+                    </a>
+                    <a href="#certificates" 
+                       @click.prevent="document.querySelector('#certificates').scrollIntoView({ behavior: 'smooth' })"
+                       class="px-3.5 py-2 text-sm font-medium rounded-lg text-gray-600 hover:text-gray-900 transition-all relative">
+                        <span class="relative z-10">certificates</span>
+                        <span class="absolute bottom-0.5 left-3.5 right-3.5 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full transform -rotate-1 -z-0"></span>
+                    </a>
+                    <a href="#resume" 
+                       @click.prevent="document.querySelector('#resume').scrollIntoView({ behavior: 'smooth' })"
+                       class="px-3.5 py-2 text-sm font-medium rounded-lg text-gray-600 hover:text-gray-900 transition-all relative">
+                        <span class="relative z-10">Resume</span>
+                        <span class="absolute bottom-0.5 left-3.5 right-3.5 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full transform -rotate-1 -z-0"></span>
+                    </a>
+                    <a href="#contact" 
+                       @click.prevent="document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' })"
+                       class="px-3.5 py-2 text-sm font-medium rounded-lg text-gray-600 hover:text-gray-900 transition-all relative">
+                        <span class="relative z-10">Contact</span>
+                        <span class="absolute bottom-0.5 left-3.5 right-3.5 h-0.5 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full transform -rotate-1 -z-0"></span>
+                    </a>
+                </div>
+                
+                <!-- Dark Mode Toggle - Desktop -->
+                <button x-data="{ isDark: false }"
+                        @click="isDark = !isDark; document.documentElement.classList.toggle('dark')"
+                        class="relative w-10 h-10 rounded-xl bg-gray-100/80 hover:bg-gray-200/80 text-gray-600 hover:text-gray-900 transition-all duration-300 flex items-center justify-center group overflow-hidden border border-yellow-400/30 hover:border-yellow-400/60"
+                        aria-label="Toggle dark mode">
+                    <!-- Sun Icon (Light Mode) -->
+                    <i x-show="!isDark" 
+                       class="fa-regular fa-sun text-lg absolute transform transition-transform duration-500 group-hover:rotate-90"></i>
+                    <!-- Moon Icon (Dark Mode) -->
+                    <i x-show="isDark" 
+                       class="fa-regular fa-moon text-lg absolute transform transition-transform duration-500 group-hover:-rotate-12"
+                       style="display: none;"></i>
+                    <!-- Glow Effect -->
+                    <span class="absolute inset-0 bg-gradient-to-r from-yellow-400/20 to-orange-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+                </button>
+            </div>
+
+            <!-- Mobile Actions -->
+            <div class="flex items-center gap-2 md:hidden">
+                <!-- Dark Mode Toggle - Mobile -->
+                <button x-data="{ isDark: false }"
+                        @click="isDark = !isDark; document.documentElement.classList.toggle('dark')"
+                        class="relative w-9 h-9 rounded-lg bg-gray-100/80 hover:bg-gray-200/80 text-gray-600 hover:text-gray-900 transition-all duration-300 flex items-center justify-center group border border-yellow-400/30 hover:border-yellow-400/60"
+                        aria-label="Toggle dark mode">
+                    <i x-show="!isDark" class="fa-regular fa-sun text-base"></i>
+                    <i x-show="isDark" class="fa-regular fa-moon text-base" style="display: none;"></i>
+                </button>
+                
+                <!-- Mobile Menu Button -->
+                <button class="w-9 h-9 flex items-center justify-center text-gray-500 hover:bg-gray-200/80 hover:text-gray-900 rounded-lg transition-all border border-yellow-400/30 hover:border-yellow-400/60" 
+                        x-data="{ open: false }"
+                        @click="open = !open"
+                        :aria-expanded="open">
+                    <i x-show="!open" class="fa-solid fa-bars text-base"></i>
+                    <i x-show="open" class="fa-solid fa-xmark text-base" style="display: none;"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div x-data="{ open: false }" 
+         x-show="open" 
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 -translate-y-2"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 translate-y-0"
+         x-transition:leave-end="opacity-0 -translate-y-2"
+         @click.away="open = false"
+         class="md:hidden mt-2 mx-2 sm:mx-3 bg-white/95 backdrop-blur-md rounded-xl border-2 border-yellow-400/50 shadow-lg overflow-hidden"
+         style="display: none;">
+        
+        <div class="p-2">
+            <!-- Mobile Profile Card -->
+            <div class="p-4 bg-gray-50/80 rounded-lg mb-2 border border-yellow-400/30">
+                <div class="flex items-center gap-3">
+                    {% if profile and profile.profile_picture %}
+                        <img src="{{ profile.profile_picture.url }}" alt="{{ profile.name }}" class="w-10 h-10 rounded-lg object-cover ring-2 ring-yellow-400/30">
+                    {% else %}
+                        <div class="w-10 h-10 rounded-lg bg-gray-200 flex items-center justify-center text-gray-600 text-base font-medium ring-2 ring-yellow-400/30">
+                            {% if profile %}{{ profile.name|first }}{% else %}Y{% endif %}
+                        </div>
+                    {% endif %}
+                    <div class="min-w-0 flex-1">
+                        <div class="text-sm font-medium text-gray-900 truncate">{% if profile %}{{ profile.name }}{% else %}Your Name{% endif %}</div>
+                        {% if profile and profile.title %}
+                            <div class="text-xs text-gray-500 truncate">{{ profile.title }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Links -->
+            <div class="flex flex-col gap-1">
+                <a href="#about" 
+                   @click.prevent="open = false; document.querySelector('#about').scrollIntoView({ behavior: 'smooth' })"
+                   class="flex items-center justify-between px-4 py-3.5 text-sm text-gray-600 hover:bg-gray-100 rounded-lg transition-all border border-transparent hover:border-yellow-400/30">
+                    <span>About</span>
+                    <i class="fa-regular fa-arrow-right text-gray-400"></i>
+                </a>
+                <a href="#work" 
+                   @click.prevent="open = false; document.querySelector('#work').scrollIntoView({ behavior: 'smooth' })"
+                   class="flex items-center justify-between px-4 py-3.5 text-sm text-gray-600 hover:bg-gray-100 rounded-lg transition-all border border-transparent hover:border-yellow-400/30">
+                    <span>Work</span>
+                    <i class="fa-regular fa-arrow-right text-gray-400"></i>
+                </a>
+                <a href="#certificates" 
+                   @click.prevent="open = false; document.querySelector('#certificates').scrollIntoView({ behavior: 'smooth' })"
+                   class="flex items-center justify-between px-4 py-3.5 text-sm text-gray-600 hover:bg-gray-100 rounded-lg transition-all border border-transparent hover:border-yellow-400/30">
+                    <span>Certificates</span>
+                    <i class="fa-regular fa-arrow-right text-gray-400"></i>
+                </a>
+                <a href="#resume" 
+                   @click.prevent="open = false; document.querySelector('#resume').scrollIntoView({ behavior: 'smooth' })"
+                   class="flex items-center justify-between px-4 py-3.5 text-sm text-gray-600 hover:bg-gray-100 rounded-lg transition-all border border-transparent hover:border-yellow-400/30">
+                    <span>Resume</span>
+                    <i class="fa-regular fa-arrow-right text-gray-400"></i>
+                </a>
+                <a href="#contact" 
+                   @click.prevent="open = false; document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' })"
+                   class="flex items-center justify-between px-4 py-3.5 text-sm text-gray-600 hover:bg-gray-100 rounded-lg transition-all border border-transparent hover:border-yellow-400/30">
+                    <span>Contact</span>
+                    <i class="fa-regular fa-arrow-right text-gray-400"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<style>
+    html { scroll-padding-top: 80px; scroll-behavior: smooth; }
+    @media (max-width: 768px) { html { scroll-padding-top: 70px; } }
+    
+    /* Additional blur enhancement for better readability */
+    .backdrop-blur-lg {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+    
+    /* Dark mode styles - you can expand these later */
+    .dark {
+        color-scheme: dark;
+    }
+</style>

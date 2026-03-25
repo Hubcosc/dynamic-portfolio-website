@@ -1,0 +1,108 @@
+<section id="certificates" class="certificates-section py-12">
+    <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Same Attractive Heading as Work Section -->
+        <div class="text-center mb-10">
+            <h2 class="section-title text-3xl md:text-4xl font-bold text-gray-900 inline-block relative">
+                <span class="relative z-10">Certificates & Recognition</span>
+                <span class="absolute bottom-1 left-0 w-full h-2 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full transform -rotate-1 -z-0"></span>
+            </h2>
+        </div>
+        
+        <!-- Responsive Grid - Auto-fits based on content -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 auto-rows-fr">
+            {% for certificate in certificates %}
+            <div class="certificate-card bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col h-full transform hover:-translate-y-1" 
+                 x-data="{ expanded: false }">
+                
+                <!-- Certificate Image with Overlay -->
+                <div class="certificate-image relative group cursor-pointer overflow-hidden bg-gray-100 h-48 sm:h-56"
+                     @click="expanded = !expanded">
+                    <img src="{{ certificate.certificate_image.url }}" 
+                         alt="{{ certificate.title }}" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    
+                    <!-- Hover Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-start p-4">
+                        <span class="text-white text-sm font-medium flex items-center gap-1">
+                            <i class="fa-regular fa-eye"></i> Click to view details
+                        </span>
+                    </div>
+                    
+                    <!-- Certificate Badge -->
+                    <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-amber-600 text-xs px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1 font-medium">
+                        <i class="fa-solid fa-certificate"></i>
+                        <span>Certificate</span>
+                    </div>
+                </div>
+                
+                <!-- Certificate Content -->
+                <div class="certificate-content p-5 flex flex-col flex-grow">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2 line-clamp-2">{{ certificate.title }}</h3>
+                    
+                    <!-- Issuer and Date in a clean row -->
+                    <div class="flex items-center gap-2 text-sm text-gray-600 mb-3">
+                        <span class="flex items-center gap-1 bg-gray-100 px-2 py-1 rounded-md">
+                            <i class="fa-solid fa-building text-xs text-gray-500"></i>
+                            <span class="font-medium">{{ certificate.issuer }}</span>
+                        </span>
+                        <span class="text-gray-300">•</span>
+                        <span class="flex items-center gap-1 text-gray-500">
+                            <i class="fa-regular fa-calendar text-xs"></i>
+                            <span>{{ certificate.date_issued|date:"M Y" }}</span>
+                        </span>
+                    </div>
+                    
+                    <!-- Description (Collapsible) -->
+                    <div class="certificate-description mt-2 mb-4" 
+                         x-show="expanded" 
+                         x-collapse.duration.300ms
+                         style="display: none;">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <p class="text-sm text-gray-700 leading-relaxed">{{ certificate.description }}</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons - Flex at bottom -->
+                    <div class="flex flex-wrap gap-2 mt-auto pt-3 border-t border-gray-100">
+                        <button @click="expanded = !expanded" 
+                                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition-all">
+                            <i class="fa-regular" :class="expanded ? 'fa-circle-chevron-up' : 'fa-circle-chevron-down'"></i>
+                            <span x-text="expanded ? 'Hide Details' : 'Show Details'"></span>
+                        </button>
+                        
+                        {% if certificate.credential_url %}
+                        <a href="{{ certificate.credential_url }}" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-sm font-medium rounded-xl transition-all shadow-md hover:shadow-lg">
+                            <i class="fa-solid fa-up-right-from-square"></i>
+                            <span>Verify</span>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            {% empty %}
+            <!-- Empty State - Handles both single and multiple certificates -->
+            <div class="col-span-full">
+                <div class="text-center py-16 bg-gradient-to-br from-gray-50 to-white rounded-3xl border-2 border-dashed border-gray-200">
+                    <div class="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-certificate text-3xl text-gray-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-700 mb-2">No Certificates Yet</h3>
+                    <p class="text-gray-500 max-w-md mx-auto">Certificates and achievements will be displayed here once added.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Optional: Show count if multiple certificates (for visual feedback) -->
+        {% if certificates.count > 0 %}
+        <div class="text-center mt-8 text-sm text-gray-500">
+            <span class="bg-gray-100 px-4 py-2 rounded-full">
+                <i class="fa-solid fa-certificate mr-1 text-amber-500"></i>
+                {{ certificates.count }} certificate{{ certificates.count|pluralize }} displayed
+            </span>
+        </div>
+        {% endif %}
+    </div>
+</section>

@@ -1,0 +1,35 @@
+portfolio/
+├── manage.py
+├── portfolio/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── main/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   └── templatetags/
+│       └── __init__.py
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── main.js
+│   └── images/
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   └── partials/
+│       ├── header.html
+│       ├── hero.html
+│       ├── work.html
+│       ├── certificates.html
+│       ├── resume.html
+│       └── contact.html
+└── media/
+    ├── profile/
+    ├── projects/
+    └── certificates/
